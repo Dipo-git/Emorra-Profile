@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth overflow-x-hidden">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emorra — Creative Digital & Editorial Wedding Invitation Studio</title>
+    
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#F7F4EF',
+                        creamCard: '#EFECE6',
+                        navy: '#0D1B3E',
+                        navyLight: '#1A2D5C',
+                        peach: '#E8B8A8',
+                        peachLight: '#F4DDD5',
+                        sage: '#CDE1CC',
+                        sageLight: '#E2EFE1',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'editorial': '0 24px 60px -15px rgba(13, 27, 62, 0.12)',
+                        'stage': '0 32px 70px -18px rgba(13, 27, 62, 0.24)',
+                        'float': '0 18px 40px -12px rgba(13, 27, 62, 0.14)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            background-color: #F7F4EF;
+            color: #0D1B3E;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* 1. Tactile Cotton Paper Grain Overlay */
+        .paper-grain-overlay {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9998;
+            opacity: 0.038;
+        }
+
+        /* Glassmorphic Header */
+        .glass-nav {
+            background: rgba(247, 244, 239, 0.86);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        /* Smooth Cubic-Bezier Tactile Button Transition */
+        .btn-emorra {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .btn-emorra:hover {
+            transform: translateY(-2px);
+        }
+        .btn-emorra:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        /* 3. Angled Continuous Marquee Ribbon */
+        @keyframes marqueeFlow {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeFlow 32s linear infinite;
+        }
+        .marquee-wrapper:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        /* 5. Lookbook 3D Parallax Card */
+        .lookbook-card {
+            transform-style: preserve-3d;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+        .lookbook-layer-float {
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* 6. Staggered Scroll Reveal */
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-item.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom subtle scrollbar */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="antialiased selection:bg-peach selection:text-navy">
+
+    <!-- ==================== 1. TACTILE COTTON PAPER TEXTURE OVERLAY ==================== -->
+    <svg class="paper-grain-overlay" aria-hidden="true">
+        <filter id="cottonPaperNoise">
+            <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="4" stitchTiles="stitch"/>
+            <feColorMatrix type="saturate" values="0"/>
+        </filter>
+        <rect width="100%" height="100%" filter="url(#cottonPaperNoise)"/>
+    </svg>
+
+    <!-- ==================== STICKY GLASSMORPHIC NAVIGATION ==================== -->
+    <header class="fixed top-0 inset-x-0 z-50 glass-nav border-b border-navy/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Official Circular S-Wave Emblem + Brand Name -->
+                <a href="#" class="flex items-center gap-3 group focus:outline-none">
+                    <svg class="w-11 h-11 transition-transform duration-500 ease-out group-hover:rotate-6 group-hover:scale-105" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <clipPath id="navEmorraClip">
+                                <circle cx="50" cy="50" r="46"/>
+                            </clipPath>
+                        </defs>
+                        <g clip-path="url(#navEmorraClip)">
+                            <rect width="100" height="100" fill="#F7F4EF"/>
+                            <path d="M0 0 H100 V46 C72 64, 34 26, 0 46 Z" fill="#E8B8A8"/>
+                            <path d="M0 54 C34 34, 72 72, 100 54 V100 H0 Z" fill="#CDE1CC"/>
+                            <path d="M0 46 C34 26, 72 64, 100 46" stroke="#0D1B3E" stroke-width="2.6" stroke-linecap="round"/>
+                            <path d="M0 54 C34 34, 72 72, 100 54" stroke="#0D1B3E" stroke-width="2.6" stroke-linecap="round"/>
+                        </g>
+                        <circle cx="50" cy="50" r="46" stroke="#0D1B3E" stroke-width="2.6"/>
+                    </svg>
+                    <div class="flex flex-col leading-none">
+                        <span class="font-sans font-bold text-2xl tracking-tight text-navy">Emorra</span>
+                        <span class="font-sans font-normal text-[11px] tracking-[0.16em] text-navy/70 mt-0.5">creative digital</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center space-x-8 text-sm font-medium text-navy/80">
+                    <a href="#tentang" class="hover:text-navy transition-colors">Tentang</a>
+                    <a href="#fitur" class="hover:text-navy transition-colors">Fitur Bento</a>
+                    <a href="#katalog" class="hover:text-navy transition-colors">Lookbook Tema</a>
+                    <a href="#cara-pesan" class="hover:text-navy transition-colors">Alur Pemesanan</a>
+                    <a href="#paket" class="hover:text-navy transition-colors">Paket</a>
+                    <a href="#faq" class="hover:text-navy transition-colors">FAQ</a>
+                </nav>
+
+                <!-- Pill CTA & Mobile Hamburger -->
+                <div class="flex items-center gap-3">
+                    <a href="#form-pesan" class="hidden sm:inline-flex items-center gap-2 bg-navy text-cream text-sm font-semibold px-6 py-2.5 rounded-full btn-emorra hover:bg-navyLight shadow-sm">
+                        <span>Mulai Konsultasi</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </a>
+
+                    <button id="mobileMenuBtn" class="lg:hidden p-2.5 rounded-xl text-navy hover:bg-navy/5 focus:outline-none cursor-pointer" aria-label="Buka Menu">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-cream/95 backdrop-blur-md border-b border-navy/10 px-4 pt-3 pb-6 space-y-1.5 shadow-xl">
+            <a href="#tentang" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-base font-medium text-navy hover:bg-peachLight/50">Tentang Emorra</a>
+            <a href="#fitur" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-base font-medium text-navy hover:bg-peachLight/50">Fitur Unggulan</a>
+            <a href="#katalog" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-base font-medium text-navy hover:bg-peachLight/50">Lookbook Tema</a>
+            <a href="#cara-pesan" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-base font-medium text-navy hover:bg-peachLight/50">Alur Pemesanan</a>
+            <a href="#paket" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-base font-medium text-navy hover:bg-peachLight/50">Paket &amp; Harga</a>
+            <a href="#faq" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-base font-medium text-navy hover:bg-peachLight/50">FAQ</a>
+            <div class="pt-2 px-2">
+                <a href="#form-pesan" onclick="closeMobileMenu()" class="block w-full bg-navy text-cream text-center font-semibold py-3 rounded-full">
+                    Mulai Konsultasi
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. EDITORIAL LAYERED STAGE HERO + LIVE MOOD SWITCHER ==================== -->
+    <section class="relative pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden">
+        <!-- Ambient Organic Pastel Halos -->
+        <div class="absolute top-16 left-1/2 -translate-x-1/2 w-[680px] h-[420px] bg-gradient-to-tr from-peach/30 via-cream to-sage/35 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <!-- Top High-Fashion Editorial Headline -->
+            <div class="text-center max-w-4xl mx-auto space-y-5 relative">
+                <!-- Overlapping Studio Pill Tag -->
+                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/85 border border-navy/15 shadow-sm text-xs font-semibold tracking-wider text-navy uppercase">
+                    <span class="w-2 h-2 rounded-full bg-peach animate-pulse"></span>
+                    <span>Bespoke Digital Wedding Invitation</span>
+                </div>
+
+                <!-- Oversized Playfair Display Typography -->
+                <h1 class="font-serif text-4xl sm:text-6xl lg:text-[68px] font-semibold text-navy leading-[1.08] tracking-tight">
+                    Merangkai Kisah Cinta Menjadi <span class="italic font-normal text-navy/90 relative inline-block">
+                        Undangan Digital
+                        <svg class="w-full h-3 -mt-1 text-peach" viewBox="0 0 260 14" fill="none" preserveAspectRatio="none">
+                            <path d="M2 10 C65 2, 195 14, 258 4" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+                        </svg>
+                    </span> yang Berjiwa
+                </h1>
+
+                <p class="text-sm sm:text-lg text-navy/75 max-w-2xl mx-auto leading-relaxed">
+                    Tinggalkan undangan kaku yang mudah terlupakan. Emorra merancang pengalaman undangan pernikahan web dengan estetika editorial, interaktivitas lembut, dan personalisasi tanpa batas.
+                </p>
+
+                <!-- Primary CTAs -->
+                <div class="flex flex-wrap items-center justify-center gap-3.5 pt-1">
+                    <a href="#katalog" class="inline-flex items-center gap-2 bg-navy text-cream text-sm font-semibold px-7 py-3.5 rounded-full btn-emorra hover:bg-navyLight shadow-float">
+                        <span>Jelajahi Lookbook Tema</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </a>
+                    <a href="#form-pesan" class="inline-flex items-center gap-2 bg-white/90 text-navy border border-navy/15 text-sm font-semibold px-7 py-3.5 rounded-full btn-emorra hover:bg-peachLight/50">
+                        <span>Konsultasi via WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- LIVE MOOD SWITCHER BAR -->
+            <div class="mt-12 mb-8 flex flex-col items-center justify-center gap-2.5">
+                <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-navy/60">Coba Ubah Suasana Panggung Undangan:</span>
+                <div class="inline-flex flex-wrap items-center justify-center gap-2 p-1.5 rounded-full bg-white/90 border border-navy/15 shadow-sm" role="group" aria-label="Pengubah Suasana Undangan">
+                    <button onclick="setHeroMood('sage')" id="moodBtn-sage" class="mood-btn flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold bg-navy text-cream transition-all cursor-pointer">
+                        <span class="w-3 h-3 rounded-full bg-sage border border-white/60"></span>
+                        <span>Pastel Sage</span>
+                    </button>
+                    <button onclick="setHeroMood('terracotta')" id="moodBtn-terracotta" class="mood-btn flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-navy hover:bg-peachLight/50 transition-all cursor-pointer">
+                        <span class="w-3 h-3 rounded-full bg-peach border border-navy/20"></span>
+                        <span>Warm Terracotta</span>
+                    </button>
+                    <button onclick="setHeroMood('midnight')" id="moodBtn-midnight" class="mood-btn flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-navy hover:bg-peachLight/50 transition-all cursor-pointer">
+                        <span class="w-3 h-3 rounded-full bg-navy border border-peach"></span>
+                        <span>Midnight Luxury</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3-LAYER FANNED INTERACTIVE STAGE -->
+            <div class="relative max-w-5xl mx-auto pt-2 pb-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-0 items-center">
+                    
+                    <!-- LEFT FLOATING TILTED CARD: Live Interactive RSVP & Wishes -->
+                    <div class="lg:col-span-4 lg:-mr-6 z-10 order-2 lg:order-1">
+                        <div id="stageLeftCard" class="rounded-3xl p-5 sm:p-6 border shadow-float transition-all duration-500 lg:-rotate-3 hover:rotate-0 bg-white/95 border-navy/15 text-navy">
+                            <div class="flex items-center justify-between mb-3">
+                                <span id="stageLeftBadge" class="text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-sageLight text-navy">RSVP &amp; Ucapan</span>
+                                <span class="text-[11px] font-semibold opacity-70">Live Demo</span>
+                            </div>
+                            <h3 class="font-serif text-lg font-bold mb-1">Kirim Doa untuk Arga &amp; Nadira</h3>
+                            <p class="text-xs opacity-75 mb-3">Coba ketik ucapan singkat langsung di kartu ini:</p>
+                            
+                            <div class="space-y-2.5">
+                                <input id="stageWishName" type="text" placeholder="Nama kamu..." class="w-full px-3.5 py-2 rounded-xl text-xs bg-cream/80 border border-current/15 focus:outline-none">
+                                <div class="flex gap-2">
+                                    <select id="stageWishStatus" class="px-3 py-2 rounded-xl text-xs bg-cream/80 border border-current/15 focus:outline-none font-medium">
+                                        <option value="Hadir">✓ Hadir</option>
+                                        <option value="Doa Restu">♡ Doa Restu</option>
+                                    </select>
+                                    <input id="stageWishText" type="text" placeholder="Tulis ucapan..." class="flex-1 px-3 py-2 rounded-xl text-xs bg-cream/80 border border-current/15 focus:outline-none">
+                                </div>
+                                <button onclick="postStageWish()" id="stageWishSubmit" class="w-full py-2.5 rounded-full text-xs font-bold bg-navy text-cream hover:opacity-90 transition-all cursor-pointer">
+                                    Kirim Ucapan Sekarang
+                                </button>
+                            </div>
+
+                            <!-- Live Feed -->
+                            <div id="stageWishesFeed" class="mt-3.5 pt-3 border-t border-current/10 space-y-2 max-h-28 overflow-y-auto no-scrollbar">
+                                <div class="p-2.5 rounded-xl bg-cream/70 text-[11px]">
+                                    <div class="flex items-center justify-between font-bold">
+                                        <span>Clarissa Putri</span>
+                                        <span class="text-[9px] px-2 py-0.5 rounded-full bg-sageLight text-navy">Hadir</span>
+                                    </div>
+                                    <p class="opacity-80 mt-0.5">Selamat Arga &amp; Nadira! Semoga bahagia selalu.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CENTERPIECE: Interactive Mobile Invitation Cover & Open Simulation -->
+                    <div class="lg:col-span-4 z-20 order-1 lg:order-2 flex justify-center">
+                        <div class="w-full max-w-[305px] h-[560px] bg-navy rounded-[44px] p-3 shadow-stage border-4 border-navyLight relative">
+                            <!-- Speaker Notch -->
+                            <div class="w-28 h-5 bg-navy rounded-b-2xl mx-auto absolute top-3 inset-x-0 z-30"></div>
+
+                            <!-- Inner Screen -->
+                            <div class="w-full h-full rounded-[34px] overflow-hidden relative flex flex-col">
+                                
+                                <!-- COVER VIEW -->
+                                <div id="heroPhoneCover" class="absolute inset-0 flex flex-col justify-between p-5 pt-9 text-center transition-all duration-500 ease-out z-20 bg-gradient-to-b from-sageLight via-cream to-peachLight/75 text-navy">
+                                    <div class="space-y-1">
+                                        <!-- Official Emorra Watermark Emblem -->
+                                        <svg class="w-8 h-8 mx-auto" viewBox="0 0 100 100" fill="none">
+                                            <defs><clipPath id="heroCenterEmblem"><circle cx="50" cy="50" r="46"/></clipPath></defs>
+                                            <g clip-path="url(#heroCenterEmblem)">
+                                                <rect width="100" height="100" fill="#F7F4EF"/>
+                                                <path d="M0 0 H100 V46 C72 64, 34 26, 0 46 Z" fill="#E8B8A8"/>
+                                                <path d="M0 54 C34 34, 72 72, 100 54 V100 H0 Z" fill="#CDE1CC"/>
+                                                <path d="M0 46 C34 26, 72 64, 100 46" stroke="#0D1B3E" stroke-width="3"/>
+                                                <path d="M0 54 C34 34, 72 72, 100 54" stroke="#0D1B3E" stroke-width="3"/>
+                                            </g>
+                                            <circle cx="50" cy="50" r="46" stroke="#0D1B3E" stroke-width="3"/>
+                                        </svg>
+                                        <p class="text-[9px] uppercase tracking-[0.26em] opacity-75 font-bold pt-1">THE WEDDING OF</p>
+                                        <h2 class="font-serif text-3xl font-semibold tracking-tight">Arga &amp; Nadira</h2>
+                                        <p id="heroMoodLabel" class="text-[11px] opacity-80">Sabtu, 14 November 2026</p>
+                                    </div>
+
+                                    <!-- Botanical Arch Monogram -->
+                                    <div class="my-auto mx-auto w-36 h-40 rounded-t-full border border-current/25 bg-white/30 backdrop-blur-sm p-3 flex flex-col items-center justify-center">
+                                        <span class="font-serif italic text-3xl font-semibold tracking-wider">A &amp; N</span>
+                                        <div class="w-10 h-px bg-current/40 my-2"></div>
+                                        <span class="text-[9px] uppercase tracking-[0.2em] opacity-80">Jakarta • Bali</span>
+                                    </div>
+
+                                    <!-- Guest Box & Open Button -->
+                                    <div id="heroCoverGuestBox" class="rounded-2xl p-3.5 bg-white/90 text-navy border border-navy/10 shadow-sm space-y-2.5">
+                                        <div>
+                                            <p class="text-[10px] opacity-65">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+                                            <p class="text-sm font-bold">Bapak Budi Santoso</p>
+                                        </div>
+                                        <button onclick="openHeroInvitation()" id="heroOpenBtn" class="w-full bg-navy text-cream text-xs font-bold py-2.5 px-4 rounded-full hover:opacity-90 active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow">
+                                            <span>Buka Undangan</span>
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 19v-8.93a2 2 0 01.89-1.664l7-4.666a2 2 0 012.22 0l7 4.666A2 2 0 0121 10.07V19M3 19a2 2 0 002 2h14a2 2 0 002-2M3 19l6.75-4.5M21 19l-6.75-4.5M3 10l6.75 4.5M21 10l-6.75 4.5m0 0l-1.14.76a2 2 0 01-2.22 0l-1.14-.76"/></svg>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- OPENED INVITATION VIEW -->
+                                <div id="heroPhoneOpened" class="w-full h-full overflow-y-auto no-scrollbar p-4 pt-9 pb-6 space-y-3.5 bg-cream text-navy text-left">
+                                    <div class="flex items-center justify-between border-b border-current/10 pb-2">
+                                        <button onclick="closeHeroInvitation()" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-peachLight text-navy hover:bg-peach transition-colors cursor-pointer">
+                                            ← Tutup Sampul
+                                        </button>
+                                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-sageLight text-navy font-semibold">♫ Lagu Berputar</span>
+                                    </div>
+
+                                    <div class="text-center space-y-1 pt-1">
+                                        <p class="font-serif italic text-xs opacity-75">Walimatul Ursy</p>
+                                        <h3 class="font-serif text-2xl font-bold">Arga &amp; Nadira</h3>
+                                        <p class="text-[10px] opacity-75">Sabtu, 14 November 2026</p>
+                                    </div>
+
+                                    <!-- Countdown -->
+                                    <div class="grid grid-cols-4 gap-1.5 bg-navy text-cream p-2.5 rounded-2xl text-center">
+                                        <div><span class="block text-sm font-bold">28</span><span class="text-[9px] opacity-75">Hari</span></div>
+                                        <div><span class="block text-sm font-bold">11</span><span class="text-[9px] opacity-75">Jam</span></div>
+                                        <div><span class="block text-sm font-bold">34</span><span class="text-[9px] opacity-75">Menit</span></div>
+                                        <div><span class="block text-sm font-bold">50</span><span class="text-[9px] opacity-75">Detik</span></div>
+                                    </div>
+
+                                    <!-- Schedule Cards -->
+                                    <div class="space-y-2">
+                                        <div class="p-3 rounded-2xl bg-white/85 text-navy border border-navy/10">
+                                            <div class="flex justify-between items-center">
+                                                <span class="text-[10px] font-bold uppercase tracking-wider text-navy">Akad Nikah</span>
+                                                <span class="text-[10px] font-semibold bg-peachLight px-2 py-0.5 rounded-full">08.00 WIB</span>
+                                            </div>
+                                            <p class="text-[11px] font-semibold mt-1">Masjid Agung Al-Azhar, Kebayoran Baru</p>
+                                        </div>
+                                        <div class="p-3 rounded-2xl bg-white/85 text-navy border border-navy/10">
+                                            <div class="flex justify-between items-center">
+                                                <span class="text-[10px] font-bold uppercase tracking-wider text-navy">Resepsi Pernikahan</span>
+                                                <span class="text-[10px] font-semibold bg-sageLight px-2 py-0.5 rounded-full">11.00 WIB</span>
+                                            </div>
+                                            <p class="text-[11px] font-semibold mt-1">Glass House Menteng, Jakarta Pusat</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Love Story Snippet -->
+                                    <div class="p-3 rounded-2xl bg-white/75 text-navy border border-navy/10 text-[10px] leading-relaxed">
+                                        <p class="font-bold uppercase tracking-wider mb-1">Kisah Singkat Kami</p>
+                                        <p class="opacity-80">Bertemu di pameran seni tahun 2022, hingga akhirnya memantapkan hati melangkah ke pelaminan.</p>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT FLOATING TILTED CARD: Interactive Amplop Digital -->
+                    <div class="lg:col-span-4 lg:-ml-6 z-10 order-3">
+                        <div id="stageRightCard" class="rounded-3xl p-5 sm:p-6 border shadow-float transition-all duration-500 lg:rotate-3 hover:rotate-0 bg-white/95 border-navy/15 text-navy">
+                            <div class="flex items-center justify-between mb-3">
+                                <span id="stageRightBadge" class="text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-peachLight text-navy">Amplop Digital</span>
+                                <span class="text-[11px] font-semibold opacity-70">Cashless Gift</span>
+                            </div>
+                            <h3 class="font-serif text-lg font-bold mb-1">Tanda Kasih Tanpa Batas</h3>
+                            <p class="text-xs opacity-75 mb-4">Tamu dapat menyalin nomor rekening atau alamat kado dalam sekali klik.</p>
+
+                            <!-- Bank Card -->
+                            <div class="rounded-2xl p-4 bg-cream/90 text-navy border border-navy/10 space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-bold text-xs tracking-wider uppercase text-navy">Bank BCA</span>
+                                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-sageLight font-semibold">Terverifikasi</span>
+                                </div>
+                                <div>
+                                    <p id="stageAccountNum" class="font-mono text-base font-bold tracking-wider">8840 1928 45</p>
+                                    <p class="text-[11px] opacity-75">a.n. Nadira Putri Maharani</p>
+                                </div>
+                                <button onclick="copyStageAccount()" id="stageCopyBtn" class="w-full py-2.5 rounded-full bg-navy text-cream text-xs font-bold hover:bg-navyLight transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                    <span>Salin Rekening</span>
+                                </button>
+                            </div>
+
+                            <div class="mt-3 p-3 rounded-2xl bg-cream/60 text-navy border border-navy/10 text-[11px] flex items-center justify-between">
+                                <span>🎁 Pengiriman Kado Fisik</span>
+                                <span class="font-bold underline">Jakarta Selatan</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. ANGLED MARQUEE RIBBON & ORGANIC S-WAVE DIVIDER ==================== -->
+    <div class="relative z-20 -my-3">
+        <!-- Slightly Tilted (-1.5deg) Continuous Marquee Ribbon -->
+        <div class="marquee-wrapper bg-navy text-cream py-3.5 border-y-2 border-peach shadow-lg -rotate-[1.5deg] scale-[1.03] overflow-hidden">
+            <div class="marquee-track flex items-center gap-8 text-xs sm:text-sm font-bold tracking-[0.22em] uppercase">
+                <!-- Set 1 -->
+                <span class="flex items-center gap-8">
+                    <span>DIGITAL WEDDING INVITATION</span>
+                    <span class="text-peach">✦</span>
+                    <span>CUSTOM NAMA TAMU</span>
+                    <span class="text-sage">✦</span>
+                    <span>RSVP REAL-TIME</span>
+                    <span class="text-peach">✦</span>
+                    <span>AMPLOP DIGITAL</span>
+                    <span class="text-sage">✦</span>
+                    <span>LOVE STORY</span>
+                    <span class="text-peach">✦</span>
+                    <span>LIVE STREAMING</span>
+                    <span class="text-sage">✦</span>
+                </span>
+                <!-- Set 2 (Duplicate for seamless infinite loop) -->
+                <span class="flex items-center gap-8" aria-hidden="true">
+                    <span>DIGITAL WEDDING INVITATION</span>
+                    <span class="text-peach">✦</span>
+                    <span>CUSTOM NAMA TAMU</span>
+                    <span class="text-sage">✦</span>
+                    <span>RSVP REAL-TIME</span>
+                    <span class="text-peach">✦</span>
+                    <span>AMPLOP DIGITAL</span>
+                    <span class="text-sage">✦</span>
+                    <span>LOVE STORY</span>
+                    <span class="text-peach">✦</span>
+                    <span>LIVE STREAMING</span>
+                    <span class="text-sage">✦</span>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Organic S-Wave Transition into About Section -->
+    <div class="w-full overflow-hidden leading-none bg-cream pt-6">
+        <svg class="w-full h-12 sm:h-16 text-white" viewBox="0 0 1440 90" fill="none" preserveAspectRatio="none">
+            <path d="M0 45 C360 95, 720 -15, 1080 45 C1260 75, 1380 55, 1440 40 V90 H0 Z" fill="currentColor"/>
+        </svg>
+    </div>
+
+    <!-- ==================== 4A. TENTANG EMORRA (EDITORIAL MAGAZINE SPREAD) ==================== -->
+    <section id="tentang" class="py-16 lg:py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                
+                <!-- Left: Layered Organic Stationery Frame -->
+                <div class="lg:col-span-5 reveal-item">
+                    <div class="relative mx-auto max-w-md">
+                        <!-- Back Tilted Pastel Card -->
+                        <div class="absolute inset-0 bg-sage/60 rounded-[36px] -rotate-3 scale-[1.02]"></div>
+                        <!-- Front Editorial Card -->
+                        <div class="relative bg-cream rounded-[36px] p-8 sm:p-10 border border-navy/15 shadow-editorial space-y-6">
+                            <div class="flex items-center justify-between">
+                                <svg class="w-14 h-14" viewBox="0 0 100 100" fill="none">
+                                    <defs><clipPath id="aboutEmblemClip"><circle cx="50" cy="50" r="46"/></clipPath></defs>
+                                    <g clip-path="url(#aboutEmblemClip)">
+                                        <rect width="100" height="100" fill="#F7F4EF"/>
+                                        <path d="M0 0 H100 V46 C72 64, 34 26, 0 46 Z" fill="#E8B8A8"/>
+                                        <path d="M0 54 C34 34, 72 72, 100 54 V100 H0 Z" fill="#CDE1CC"/>
+                                        <path d="M0 46 C34 26, 72 64, 100 46" stroke="#0D1B3E" stroke-width="2.6"/>
+                                        <path d="M0 54 C34 34, 72 72, 100 54" stroke="#0D1B3E" stroke-width="2.6"/>
+                                    </g>
+                                    <circle cx="50" cy="50" r="46" stroke="#0D1B3E" stroke-width="2.6"/>
+                                </svg>
+                                <span class="text-[11px] font-bold uppercase tracking-[0.2em] px-3.5 py-1.5 rounded-full bg-peachLight text-navy">Studio Manifesto</span>
+                            </div>
+
+                            <blockquote class="font-serif text-2xl sm:text-[26px] text-navy leading-snug">
+                                “Kami percaya undangan digital seharusnya terasa sehangat surat cinta di atas kertas katun, bukan sekadar tautan kaku.”
+                            </blockquote>
+
+                            <div class="pt-4 border-t border-navy/10 flex items-center justify-between text-xs text-navy/75">
+                                <span class="font-bold text-navy">Emorra creative digital</span>
+                                <span>Jakarta • Indonesia</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Editorial Overlapping Display Title & Studio Metrics -->
+                <div class="lg:col-span-7 space-y-6 reveal-item">
+                    <span class="text-xs font-bold uppercase tracking-[0.22em] text-navy/60">Tentang Emorra</span>
+                    
+                    <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-navy leading-[1.12] lg:-ml-8 relative z-10">
+                        Bukan Sekadar Undangan, Melainkan <span class="italic font-normal underline decoration-peach decoration-4 underline-offset-4">Kesan Pertama</span> Hari Bahagiamu
+                    </h2>
+
+                    <p class="text-base text-navy/75 leading-relaxed">
+                        <strong>Emorra creative digital</strong> lahir untuk memadukan kelembutan estetika editorial dengan kemudahan teknologi web modern. Setiap desain diracik dengan proporsi tipografi yang matang, palet warna pastel organik, serta animasi yang nyaman diakses dari ponsel seluruh tamu.
+                    </p>
+
+                    <p class="text-sm text-navy/75 leading-relaxed bg-cream/90 p-4 rounded-2xl border border-navy/10">
+                        <strong>Ekosistem Kreatif Digital:</strong> Selain undangan pernikahan web, studio kami juga mengembangkan filter Instagram pernikahan, <em>digital welcome sign</em> di pintu masuk gedung, hingga halaman khusus untuk beragam acara spesial.
+                    </p>
+
+                    <!-- 3 Key Studio Metrics -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                        <div class="p-5 rounded-3xl bg-peachLight/55 border border-navy/10">
+                            <p class="font-serif text-2xl font-bold text-navy">100%</p>
+                            <p class="text-xs font-bold text-navy mt-1">Custom Nama Tamu</p>
+                            <p class="text-[11px] text-navy/70 mt-0.5">Sapaan personal tanpa batas jumlah tamu.</p>
+                        </div>
+                        <div class="p-5 rounded-3xl bg-sageLight/65 border border-navy/10">
+                            <p class="font-serif text-2xl font-bold text-navy">24 Jam</p>
+                            <p class="text-xs font-bold text-navy mt-1">Proses Pengerjaan Kilat</p>
+                            <p class="text-[11px] text-navy/70 mt-0.5">Draf siap ditinjau dalam 1–2 hari kerja.</p>
+                        </div>
+                        <div class="p-5 rounded-3xl bg-cream border border-navy/10">
+                            <p class="font-serif text-2xl font-bold text-navy">Hari-H</p>
+                            <p class="text-xs font-bold text-navy mt-1">Pendampingan Penuh</p>
+                            <p class="text-[11px] text-navy/70 mt-0.5">Bantuan revisi fleksibel hingga acara usai.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Organic S-Wave Transition from White to Cream -->
+    <div class="w-full overflow-hidden leading-none bg-white">
+        <svg class="w-full h-12 sm:h-16 text-cream" viewBox="0 0 1440 90" fill="none" preserveAspectRatio="none">
+            <path d="M0 30 C420 90, 980 -10, 1440 50 V90 H0 Z" fill="currentColor"/>
+        </svg>
+    </div>
+
+    <!-- ==================== 4B. ASYMMETRICAL BENTO GRID (FITUR UNGGULAN) ==================== -->
+    <section id="fitur" class="py-16 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between max-w-7xl mb-14 gap-6 reveal-item">
+                <div class="space-y-3 max-w-2xl">
+                    <span class="text-xs font-bold uppercase tracking-[0.22em] text-navy/60">Fitur Unggulan</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-navy leading-tight">
+                        Dirancang Interaktif untuk Pengantin &amp; Tamu
+                    </h2>
+                </div>
+                <p class="text-sm text-navy/70 max-w-sm">
+                    Coba langsung simulator generator nama tamu di kartu sebelah kiri untuk melihat bagaimana tamu disapa secara personal.
+                </p>
+            </div>
+
+            <!-- ASYMMETRICAL BENTO LAYOUT -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- LEFT LARGE VERTICAL CARD (Col-span 6, Row-span 2): Interactive Guest Link Generator -->
+                <div class="lg:col-span-6 bg-white rounded-[32px] p-7 sm:p-9 border border-navy/15 shadow-editorial flex flex-col justify-between reveal-item">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3.5 py-1 rounded-full bg-peachLight text-navy text-xs font-bold">Fitur Utama • Interaktif</span>
+                            <span class="text-xs font-semibold text-navy/60">Unlimited Guests</span>
+                        </div>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-navy">
+                            Generator Link Nama Tamu Otomatis
+                        </h3>
+                        <p class="text-sm text-navy/75 leading-relaxed">
+                            Ketik nama tamu undangan di bawah ini untuk melihat bagaimana tautan personal dan tampilan sampul undangan berubah seketika:
+                        </p>
+
+                        <!-- Interactive Input -->
+                        <div class="pt-1">
+                            <label for="bentoGuestInput" class="block text-xs font-bold text-navy mb-1.5">Simulasi Nama Tamu:</label>
+                            <input id="bentoGuestInput" oninput="updateGuestLinkSimulator()" type="text" value="Bapak Budi Santoso & Keluarga" placeholder="Ketik nama tamu..." class="w-full px-4 py-3 rounded-2xl bg-cream border border-navy/20 text-sm font-semibold text-navy focus:outline-none focus:border-navy">
+                        </div>
+                    </div>
+
+                    <!-- Live Output Preview Box -->
+                    <div class="mt-6 space-y-3">
+                        <!-- Mini Cover Preview -->
+                        <div class="rounded-2xl p-5 bg-gradient-to-r from-peachLight/70 via-cream to-sageLight/70 border border-navy/10 text-center space-y-1">
+                            <p class="text-[10px] uppercase tracking-[0.2em] text-navy/65 font-semibold">Tampilan Sampul Undangan</p>
+                            <p class="text-xs text-navy/75 pt-1">Kepada Yth.</p>
+                            <p id="bentoGuestDisplay" class="font-serif text-xl sm:text-2xl font-bold text-navy">Bapak Budi Santoso &amp; Keluarga</p>
+                        </div>
+
+                        <!-- Generated URL + Copy -->
+                        <div class="p-3.5 rounded-2xl bg-navy text-cream flex items-center justify-between gap-3">
+                            <code id="bentoGeneratedUrl" class="text-xs text-peach truncate">emorra.id/arga-nadira?to=Bapak+Budi+Santoso+%26+Keluarga</code>
+                            <button onclick="copyBentoGuestUrl()" id="bentoCopyUrlBtn" class="shrink-0 bg-peach text-navy text-xs font-bold px-3.5 py-1.5 rounded-full hover:bg-peachLight transition-colors cursor-pointer">
+                                Salin Link
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT STACKED MEDIUM CARDS (Col-span 6) -->
+                <div class="lg:col-span-6 flex flex-col gap-6">
+                    
+                    <!-- Medium Card 1: RSVP & Ucapan Real-Time -->
+                    <div class="bg-sageLight/75 rounded-[32px] p-7 sm:p-8 border border-navy/15 shadow-soft flex flex-col justify-between flex-1 reveal-item">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="space-y-2.5">
+                                <span class="inline-block px-3 py-1 rounded-full bg-white text-navy text-[11px] font-bold">Konfirmasi Kehadiran</span>
+                                <h3 class="font-serif text-2xl font-bold text-navy">RSVP &amp; Buku Ucapan Real-Time</h3>
+                                <p class="text-sm text-navy/75 leading-relaxed">
+                                    Pantau perkiraan jumlah tamu yang hadir secara akurat sekaligus kumpulkan untaian doa restu yang langsung tampil manis di halaman undangan.
+                                </p>
+                            </div>
+                            <div class="w-12 h-12 rounded-2xl bg-white shrink-0 flex items-center justify-center text-navy shadow-sm">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex flex-wrap gap-2 text-xs font-semibold text-navy">
+                            <span class="px-3 py-1 rounded-full bg-white/80">✓ Filter Hadir / Tidak Hadir</span>
+                            <span class="px-3 py-1 rounded-full bg-white/80">✓ Rekap Jumlah Tamu</span>
+                        </div>
+                    </div>
+
+                    <!-- Medium Card 2: Amplop Digital & Kado Fisik -->
+                    <div class="bg-peachLight/70 rounded-[32px] p-7 sm:p-8 border border-navy/15 shadow-soft flex flex-col justify-between flex-1 reveal-item">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="space-y-2.5">
+                                <span class="inline-block px-3 py-1 rounded-full bg-white text-navy text-[11px] font-bold">Cashless &amp; Registry</span>
+                                <h3 class="font-serif text-2xl font-bold text-navy">Amplop Digital &amp; Kado Fisik</h3>
+                                <p class="text-sm text-navy/75 leading-relaxed">
+                                    Memudahkan kerabat jauh mengirimkan tanda kasih melalui transfer rekening bank, QRIS, maupun pengiriman kado ke alamat rumah mempelai.
+                                </p>
+                            </div>
+                            <div class="w-12 h-12 rounded-2xl bg-white shrink-0 flex items-center justify-center text-navy shadow-sm">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex flex-wrap gap-2 text-xs font-semibold text-navy">
+                            <span class="px-3 py-1 rounded-full bg-white/80">✓ Salin Rekening 1x Klik</span>
+                            <span class="px-3 py-1 rounded-full bg-white/80">✓ Multi-Bank &amp; E-Wallet</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- BOTTOM WIDE HORIZONTAL CARD (Col-span 12) -->
+                <div class="lg:col-span-12 bg-navy text-cream rounded-[32px] p-7 sm:p-9 border border-navy shadow-editorial reveal-item">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="space-y-2">
+                            <div class="w-10 h-10 rounded-xl bg-peach text-navy flex items-center justify-center font-bold">📍</div>
+                            <h4 class="font-serif text-lg font-bold text-peach">Integrasi Google Maps</h4>
+                            <p class="text-xs text-cream/75 leading-relaxed">Penunjuk arah akurat untuk lokasi Akad Nikah &amp; Resepsi dalam satu sentuhan.</p>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="w-10 h-10 rounded-xl bg-sage text-navy flex items-center justify-center font-bold">⏳</div>
+                            <h4 class="font-serif text-lg font-bold text-sage">Countdown &amp; Save Date</h4>
+                            <p class="text-xs text-cream/75 leading-relaxed">Hitung mundur real-time menuju hari-H lengkap dengan pengingat Google Calendar.</p>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="w-10 h-10 rounded-xl bg-peach text-navy flex items-center justify-center font-bold">♫</div>
+                            <h4 class="font-serif text-lg font-bold text-peach">Backsound Musik Pilihan</h4>
+                            <p class="text-xs text-cream/75 leading-relaxed">Alunan lagu romantis favorit pasangan dengan tombol kontrol musik melayang.</p>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="w-10 h-10 rounded-xl bg-sage text-navy flex items-center justify-center font-bold">🎞️</div>
+                            <h4 class="font-serif text-lg font-bold text-sage">Galeri HD &amp; Love Story</h4>
+                            <p class="text-xs text-cream/75 leading-relaxed">Kurasi foto pre-wedding, teaser video, serta linimasa perjalanan cinta kalian.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Organic S-Wave Transition into Lookbook Catalog -->
+    <div class="w-full overflow-hidden leading-none bg-cream">
+        <svg class="w-full h-12 sm:h-16 text-white" viewBox="0 0 1440 90" fill="none" preserveAspectRatio="none">
+            <path d="M0 55 C380 0, 920 95, 1440 25 V90 H0 Z" fill="currentColor"/>
+        </svg>
+    </div>
+
+    <!-- ==================== 5. INTERACTIVE LOOKBOOK CATALOG (WITH 3D PARALLAX HOVER) ==================== -->
+    <section id="katalog" class="py-16 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10 space-y-3 reveal-item">
+                <span class="text-xs font-bold uppercase tracking-[0.22em] text-navy/60">Lookbook Koleksi</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-navy">Kurasi Desain Undangan Emorra</h2>
+                <p class="text-sm sm:text-base text-navy/70">Arahkan kursor pada kartu untuk merasakan kedalaman visual atau klik <strong>Live Preview</strong> untuk membuka simulasi penuh.</p>
+            </div>
+
+            <!-- Interactive Style Filter Tabs -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 mb-12" id="catalogFilters">
+                <button onclick="filterCatalog('all')" data-filter="all" class="filter-btn bg-navy text-cream px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer">Semua Tema</button>
+                <button onclick="filterCatalog('Pastel & Organic')" data-filter="Pastel & Organic" class="filter-btn bg-cream text-navy border border-navy/15 hover:bg-peachLight/40 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer">Pastel &amp; Organic</button>
+                <button onclick="filterCatalog('Minimalist Editorial')" data-filter="Minimalist Editorial" class="filter-btn bg-cream text-navy border border-navy/15 hover:bg-peachLight/40 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer">Minimalist Editorial</button>
+                <button onclick="filterCatalog('Royal Luxury')" data-filter="Royal Luxury" class="filter-btn bg-cream text-navy border border-navy/15 hover:bg-peachLight/40 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer">Royal Luxury</button>
+                <button onclick="filterCatalog('Adat Nusantara')" data-filter="Adat Nusantara" class="filter-btn bg-cream text-navy border border-navy/15 hover:bg-peachLight/40 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer">Adat Nusantara</button>
+            </div>
+
+            <!-- 4 Interactive Lookbook Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7" id="catalogGrid">
+                
+                <!-- Lookbook 1: Serene Blush -->
+                <div class="catalog-card lookbook-card bg-cream/65 rounded-[32px] overflow-hidden border border-navy/15 shadow-soft flex flex-col justify-between group" data-category="Pastel & Organic" onmousemove="handleLookbookParallax(event, this)" onmouseleave="resetLookbookParallax(this)">
+                    <div>
+                        <div class="h-64 bg-gradient-to-br from-peachLight via-cream to-sageLight/70 p-5 flex flex-col items-center justify-center relative overflow-hidden">
+                            <!-- Botanical Wave Accent -->
+                            <svg class="absolute -bottom-4 -right-4 w-32 h-32 text-peach/45 pointer-events-none" viewBox="0 0 100 100" fill="currentColor">
+                                <circle cx="65" cy="65" r="45"/>
+                            </svg>
+                            <span class="absolute top-3.5 left-3.5 bg-white/95 text-navy text-[10px] font-bold px-3 py-1 rounded-full shadow-xs">Pastel &amp; Organic</span>
+                            
+                            <!-- Floating Phone Specimen -->
+                            <div class="lookbook-layer-float w-32 h-44 bg-navy rounded-[22px] p-1.5 shadow-xl">
+                                <div class="w-full h-full bg-cream rounded-[17px] p-2.5 flex flex-col justify-between text-center">
+                                    <span class="text-[7px] uppercase tracking-widest text-navy/60">The Wedding</span>
+                                    <div>
+                                        <p class="font-serif text-sm font-bold text-navy leading-tight">Alya &amp; Dimas</p>
+                                        <div class="w-6 h-0.5 bg-peach mx-auto my-1.5"></div>
+                                        <p class="text-[8px] text-navy/70">24 . 10 . 2026</p>
+                                    </div>
+                                    <span class="text-[7px] bg-navy text-cream py-1 rounded-full">Buka Undangan</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-serif text-xl font-bold text-navy">Serene Blush</h3>
+                                <span class="text-[10px] font-bold text-navy/50">01</span>
+                            </div>
+                            <p class="text-xs text-navy/70 mt-1.5 leading-relaxed">Perpaduan blush peach lembut dan gelombang organik yang hangat &amp; intim.</p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 flex gap-2">
+                        <button onclick="openLookbookModal('Serene Blush', 'Pastel & Organic', 'Alya & Dimas', 'Sabtu, 24 Oktober 2026', 'Masjid Agung Al-Azhar • Glass House', '#F4DDD5', '#0D1B3E')" class="flex-1 bg-white hover:bg-peachLight text-navy border border-navy/15 text-xs font-bold py-2.5 rounded-full transition-colors cursor-pointer">
+                            Live Preview
+                        </button>
+                        <button onclick="selectThemeAndScroll('Serene Blush')" class="px-4 bg-navy text-cream text-xs font-bold py-2.5 rounded-full hover:bg-navyLight transition-colors cursor-pointer">
+                            Pilih
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Lookbook 2: Sage Botanical -->
+                <div class="catalog-card lookbook-card bg-cream/65 rounded-[32px] overflow-hidden border border-navy/15 shadow-soft flex flex-col justify-between group" data-category="Minimalist Editorial" onmousemove="handleLookbookParallax(event, this)" onmouseleave="resetLookbookParallax(this)">
+                    <div>
+                        <div class="h-64 bg-gradient-to-br from-sageLight via-cream to-peachLight/50 p-5 flex flex-col items-center justify-center relative overflow-hidden">
+                            <svg class="absolute -top-6 -left-6 w-32 h-32 text-sage/60 pointer-events-none" viewBox="0 0 100 100" fill="currentColor">
+                                <circle cx="40" cy="40" r="42"/>
+                            </svg>
+                            <span class="absolute top-3.5 left-3.5 bg-white/95 text-navy text-[10px] font-bold px-3 py-1 rounded-full shadow-xs">Minimalist Editorial</span>
+                            
+                            <div class="lookbook-layer-float w-32 h-44 bg-navy rounded-[22px] p-1.5 shadow-xl">
+                                <div class="w-full h-full bg-sageLight/70 rounded-[17px] p-2.5 flex flex-col justify-between text-center">
+                                    <span class="text-[11px]">🌿</span>
+                                    <div>
+                                        <p class="font-serif text-sm font-bold text-navy leading-tight">Naya &amp; Arka</p>
+                                        <div class="w-6 h-0.5 bg-navy/30 mx-auto my-1.5"></div>
+                                        <p class="text-[8px] text-navy/70">08 . 11 . 2026</p>
+                                    </div>
+                                    <span class="text-[7px] bg-navy text-cream py-1 rounded-full">Buka Undangan</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-serif text-xl font-bold text-navy">Sage Botanical</h3>
+                                <span class="text-[10px] font-bold text-navy/50">02</span>
+                            </div>
+                            <p class="text-xs text-navy/70 mt-1.5 leading-relaxed">Tipografi majalah bersih dengan aksen hijau sage untuk pesta kebun modern.</p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 flex gap-2">
+                        <button onclick="openLookbookModal('Sage Botanical', 'Minimalist Editorial', 'Naya & Arka', 'Minggu, 08 November 2026', 'Plataran Kinandari • Jakarta', '#E2EFE1', '#0D1B3E')" class="flex-1 bg-white hover:bg-peachLight text-navy border border-navy/15 text-xs font-bold py-2.5 rounded-full transition-colors cursor-pointer">
+                            Live Preview
+                        </button>
+                        <button onclick="selectThemeAndScroll('Sage Botanical')" class="px-4 bg-navy text-cream text-xs font-bold py-2.5 rounded-full hover:bg-navyLight transition-colors cursor-pointer">
+                            Pilih
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Lookbook 3: Midnight Navy -->
+                <div class="catalog-card lookbook-card bg-cream/65 rounded-[32px] overflow-hidden border border-navy/15 shadow-soft flex flex-col justify-between group" data-category="Royal Luxury" onmousemove="handleLookbookParallax(event, this)" onmouseleave="resetLookbookParallax(this)">
+                    <div>
+                        <div class="h-64 bg-navy p-5 flex flex-col items-center justify-center relative overflow-hidden">
+                            <div class="absolute -bottom-8 -right-8 w-36 h-36 rounded-full bg-peach/15 pointer-events-none"></div>
+                            <span class="absolute top-3.5 left-3.5 bg-peach text-navy text-[10px] font-bold px-3 py-1 rounded-full">Royal Luxury</span>
+                            
+                            <div class="lookbook-layer-float w-32 h-44 bg-navyLight rounded-[22px] p-1.5 border border-peach/45 shadow-xl">
+                                <div class="w-full h-full bg-navy rounded-[17px] p-2.5 flex flex-col justify-between text-center">
+                                    <span class="text-[7px] uppercase tracking-widest text-peach">Evening Gala</span>
+                                    <div>
+                                        <p class="font-serif text-sm font-semibold text-cream leading-tight">Giselle &amp; Damar</p>
+                                        <div class="w-6 h-px bg-peach/60 mx-auto my-1.5"></div>
+                                        <p class="text-[8px] text-cream/75">12 . 12 . 2026</p>
+                                    </div>
+                                    <span class="text-[7px] bg-peach text-navy font-bold py-1 rounded-full">Buka Undangan</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-serif text-xl font-bold text-navy">Midnight Navy</h3>
+                                <span class="text-[10px] font-bold text-navy/50">03</span>
+                            </div>
+                            <p class="text-xs text-navy/70 mt-1.5 leading-relaxed">Kontras navy malam dan aksen peach keemasan untuk resepsi ballroom mewah.</p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 flex gap-2">
+                        <button onclick="openLookbookModal('Midnight Navy', 'Royal Luxury', 'Giselle & Damar', 'Sabtu, 12 Desember 2026', 'The Ritz-Carlton Ballroom', '#0D1B3E', '#F7F4EF')" class="flex-1 bg-white hover:bg-peachLight text-navy border border-navy/15 text-xs font-bold py-2.5 rounded-full transition-colors cursor-pointer">
+                            Live Preview
+                        </button>
+                        <button onclick="selectThemeAndScroll('Midnight Navy')" class="px-4 bg-navy text-cream text-xs font-bold py-2.5 rounded-full hover:bg-navyLight transition-colors cursor-pointer">
+                            Pilih
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Lookbook 4: Nusantara Heritage -->
+                <div class="catalog-card lookbook-card bg-cream/65 rounded-[32px] overflow-hidden border border-navy/15 shadow-soft flex flex-col justify-between group" data-category="Adat Nusantara" onmousemove="handleLookbookParallax(event, this)" onmouseleave="resetLookbookParallax(this)">
+                    <div>
+                        <div class="h-64 bg-[#E6DEC8] p-5 flex flex-col items-center justify-center relative overflow-hidden">
+                            <span class="absolute top-3.5 left-3.5 bg-white/95 text-navy text-[10px] font-bold px-3 py-1 rounded-full">Adat Nusantara</span>
+                            
+                            <div class="lookbook-layer-float w-32 h-44 bg-[#3D2B1F] rounded-[22px] p-1.5 border border-[#D4AF37] shadow-xl">
+                                <div class="w-full h-full bg-[#3D2B1F] rounded-[17px] p-2.5 flex flex-col justify-between text-center">
+                                    <span class="text-[7px] uppercase tracking-widest text-[#E8C872]">Pawiwahan</span>
+                                    <div>
+                                        <p class="font-serif text-sm font-semibold text-cream leading-tight">Sekar &amp; Bagas</p>
+                                        <p class="text-[9px] text-[#E8C872] my-1">❖</p>
+                                        <p class="text-[8px] text-cream/80">17 . 01 . 2027</p>
+                                    </div>
+                                    <span class="text-[7px] bg-[#E8C872] text-[#3D2B1F] font-bold py-1 rounded-full">Buka Undangan</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-serif text-xl font-bold text-navy">Nusantara Heritage</h3>
+                                <span class="text-[10px] font-bold text-navy/50">04</span>
+                            </div>
+                            <p class="text-xs text-navy/70 mt-1.5 leading-relaxed">Ornamen tradisi Jawa, Sunda, Minang, dan Bali dalam tata letak kontemporer.</p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 flex gap-2">
+                        <button onclick="openLookbookModal('Nusantara Heritage', 'Adat Nusantara', 'Sekar & Bagas', 'Minggu, 17 Januari 2027', 'Pendopo Agung Royal Ambarrukmo', '#3D2B1F', '#F7F4EF')" class="flex-1 bg-white hover:bg-peachLight text-navy border border-navy/15 text-xs font-bold py-2.5 rounded-full transition-colors cursor-pointer">
+                            Live Preview
+                        </button>
+                        <button onclick="selectThemeAndScroll('Nusantara Heritage')" class="px-4 bg-navy text-cream text-xs font-bold py-2.5 rounded-full hover:bg-navyLight transition-colors cursor-pointer">
+                            Pilih
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Organic S-Wave Transition into Zigzag Order Flow -->
+    <div class="w-full overflow-hidden leading-none bg-white">
+        <svg class="w-full h-12 sm:h-16 text-sageLight/55" viewBox="0 0 1440 90" fill="none" preserveAspectRatio="none">
+            <path d="M0 35 C480 95, 960 -15, 1440 45 V90 H0 Z" fill="currentColor"/>
+        </svg>
+    </div>
+
+    <!-- ==================== 6. SCROLL-DRIVEN ZIGZAG 4-STEP ORDERING FLOW ==================== -->
+    <section id="cara-pesan" class="py-16 lg:py-24 bg-sageLight/55 relative">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3 reveal-item">
+                <span class="text-xs font-bold uppercase tracking-[0.22em] text-navy/60">Alur Pemesanan</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-navy">4 Langkah Mudah Undangan Siap Disebar</h2>
+                <p class="text-sm sm:text-base text-navy/70">Gulir ke bawah untuk mengikuti perjalanan pembuatan undangan digitalmu bersama tim Emorra.</p>
+            </div>
+
+            <!-- Zigzag Container with Scroll-Driven Continuous SVG Path -->
+            <div id="zigzagSectionContainer" class="relative space-y-8 md:space-y-12">
+                
+                <!-- Desktop Continuous Scroll-Driven S-Wave Spine -->
+                <svg class="hidden md:block absolute inset-0 w-full h-full pointer-events-none z-0" viewBox="0 0 800 760" fill="none" preserveAspectRatio="none">
+                    <!-- Subtle Background Guide Path -->
+                    <path d="M 240 85 C 240 205, 560 155, 560 275 C 560 395, 240 345, 240 465 C 240 585, 560 535, 560 665"
+                          stroke="#0D1B3E" stroke-opacity="0.12" stroke-width="3" stroke-dasharray="8 8" stroke-linecap="round"/>
+                    <!-- Active Scroll-Drawn Path -->
+                    <path id="zigzagScrollPath"
+                          d="M 240 85 C 240 205, 560 155, 560 275 C 560 395, 240 345, 240 465 C 240 585, 560 535, 560 665"
+                          stroke="#0D1B3E" stroke-width="3.5" stroke-linecap="round"/>
+                </svg>
+
+                <!-- Mobile Vertical Dashed Line -->
+                <div class="md:hidden absolute left-10 top-12 bottom-12 w-0.5 border-l-2 border-dashed border-navy/25 pointer-events-none"></div>
+
+                <!-- STEP 01: LEFT (Theme Palette Card Emblem) -->
+                <div class="relative flex flex-col md:flex-row items-center md:justify-start reveal-item">
+                    <div class="w-full md:w-[48%] bg-white rounded-[32px] p-6 sm:p-7 border border-navy/15 shadow-editorial hover:-translate-y-1 transition-all duration-300 relative z-10">
+                        <div class="flex items-start gap-5">
+                            <div class="shrink-0">
+                                <svg class="w-20 h-20" viewBox="0 0 100 100" fill="none">
+                                    <circle cx="50" cy="50" r="46" fill="#F7F4EF" stroke="#0D1B3E" stroke-width="2.5"/>
+                                    <path d="M8 62 C32 46, 68 78, 92 62 C86 82, 70 96, 50 96 C30 96, 14 82, 8 62 Z" fill="#CDE1CC"/>
+                                    <rect x="30" y="23" width="40" height="54" rx="7" fill="#FFFFFF" stroke="#0D1B3E" stroke-width="2.4"/>
+                                    <path d="M50 35 C48 32.8, 44.5 33.8, 44.5 36.5 C44.5 39.3, 50 42.5, 50 42.5 C50 42.5, 55.5 39.3, 55.5 36.5 C55.5 33.8, 52 32.8, 50 35 Z" fill="#E8B8A8" stroke="#0D1B3E" stroke-width="1.6"/>
+                                    <line x1="38" y1="50" x2="62" y2="50" stroke="#0D1B3E" stroke-width="2.2" stroke-linecap="round"/>
+                                    <circle cx="42" cy="61" r="3.4" fill="#E8B8A8" stroke="#0D1B3E" stroke-width="1.6"/>
+                                    <circle cx="50" cy="61" r="3.4" fill="#F7F4EF" stroke="#0D1B3E" stroke-width="1.6"/>
+                                    <circle cx="58" cy="61" r="3.4" fill="#CDE1CC" stroke="#0D1B3E" stroke-width="1.6"/>
+                                </svg>
+                            </div>
+                            <div class="space-y-1.5">
+                                <span class="inline-block text-[11px] font-bold uppercase tracking-widest px-3 py-0.5 rounded-full bg-peachLight text-navy">Langkah 01</span>
+                                <h3 class="font-serif text-xl font-bold text-navy">Pilih Tema &amp; Paket</h3>
+                                <p class="text-xs sm:text-sm text-navy/75 leading-relaxed">
+                                    Jelajahi Lookbook Emorra dan tentukan gaya desain undangan beserta paket layanan yang paling pas dengan konsep pernikahanmu.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 02: RIGHT (Envelope & Wedding Rings Emblem) -->
+                <div class="relative flex flex-col md:flex-row items-center md:justify-end reveal-item">
+                    <div class="w-full md:w-[48%] bg-white rounded-[32px] p-6 sm:p-7 border border-navy/15 shadow-editorial hover:-translate-y-1 transition-all duration-300 relative z-10">
+                        <div class="flex items-start gap-5">
+                            <div class="shrink-0">
+                                <svg class="w-20 h-20" viewBox="0 0 100 100" fill="none">
+                                    <circle cx="50" cy="50" r="46" fill="#F7F4EF" stroke="#0D1B3E" stroke-width="2.5"/>
+                                    <path d="M8 38 C32 54, 68 22, 92 38 C86 18, 70 4, 50 4 C30 4, 14 18, 8 38 Z" fill="#E8B8A8"/>
+                                    <rect x="24" y="33" width="52" height="36" rx="6" fill="#FFFFFF" stroke="#0D1B3E" stroke-width="2.4"/>
+                                    <path d="M25 35 L50 53 L75 35" stroke="#0D1B3E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <circle cx="46" cy="55" r="6.5" fill="#CDE1CC" stroke="#0D1B3E" stroke-width="2"/>
+                                    <circle cx="54" cy="55" r="6.5" fill="#E8B8A8" fill-opacity="0.85" stroke="#0D1B3E" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <div class="space-y-1.5">
+                                <span class="inline-block text-[11px] font-bold uppercase tracking-widest px-3 py-0.5 rounded-full bg-sageLight text-navy">Langkah 02</span>
+                                <h3 class="font-serif text-xl font-bold text-navy">Isi Formulir Mempelai</h3>
+                                <p class="text-xs sm:text-sm text-navy/75 leading-relaxed">
+                                    Kirimkan nama lengkap kedua mempelai, nama orang tua, jadwal Akad &amp; Resepsi, titik Google Maps, galeri foto, serta lagu latar.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 03: LEFT (Digital Stylus & Wave Canvas Emblem) -->
+                <div class="relative flex flex-col md:flex-row items-center md:justify-start reveal-item">
+                    <div class="w-full md:w-[48%] bg-white rounded-[32px] p-6 sm:p-7 border border-navy/15 shadow-editorial hover:-translate-y-1 transition-all duration-300 relative z-10">
+                        <div class="flex items-start gap-5">
+                            <div class="shrink-0">
+                                <svg class="w-20 h-20" viewBox="0 0 100 100" fill="none">
+                                    <circle cx="50" cy="50" r="46" fill="#F7F4EF" stroke="#0D1B3E" stroke-width="2.5"/>
+                                    <rect x="26" y="28" width="48" height="44" rx="8" fill="#FFFFFF" stroke="#0D1B3E" stroke-width="2.4"/>
+                                    <path d="M27 56 C38 48, 56 64, 73 54" stroke="#0D1B3E" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M38 62 L57 38 L64 44 L45 68 L36 70 Z" fill="#CDE1CC" stroke="#0D1B3E" stroke-width="2.2" stroke-linejoin="round"/>
+                                    <line x1="53" y1="43" x2="60" y2="49" stroke="#0D1B3E" stroke-width="2"/>
+                                    <circle cx="38" cy="39" r="3.5" fill="#E8B8A8" stroke="#0D1B3E" stroke-width="1.6"/>
+                                </svg>
+                            </div>
+                            <div class="space-y-1.5">
+                                <span class="inline-block text-[11px] font-bold uppercase tracking-widest px-3 py-0.5 rounded-full bg-peachLight text-navy">Langkah 03</span>
+                                <h3 class="font-serif text-xl font-bold text-navy">Kurasi Desain &amp; Revisi</h3>
+                                <p class="text-xs sm:text-sm text-navy/75 leading-relaxed">
+                                    Tim Emorra menyusun undanganmu dalam 1–2 hari kerja. Kamu dapat meninjau tautan pratinjau dan mengajukan revisi hingga sempurna.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 04: RIGHT (Paper Plane Sending Link Emblem) -->
+                <div class="relative flex flex-col md:flex-row items-center md:justify-end reveal-item">
+                    <div class="w-full md:w-[48%] bg-white rounded-[32px] p-6 sm:p-7 border border-navy/15 shadow-editorial hover:-translate-y-1 transition-all duration-300 relative z-10">
+                        <div class="flex items-start gap-5">
+                            <div class="shrink-0">
+                                <svg class="w-20 h-20" viewBox="0 0 100 100" fill="none">
+                                    <circle cx="50" cy="50" r="46" fill="#F7F4EF" stroke="#0D1B3E" stroke-width="2.5"/>
+                                    <path d="M12 66 C34 52, 66 76, 88 64 C82 82, 67 95, 50 95 C33 95, 18 83, 12 66 Z" fill="#E8B8A8" fill-opacity="0.65"/>
+                                    <path d="M27 50 L71 32 L57 69 L47 55 L27 50 Z" fill="#CDE1CC" stroke="#0D1B3E" stroke-width="2.4" stroke-linejoin="round"/>
+                                    <path d="M71 32 L47 55 L47 65 L54 58" fill="#E8B8A8" stroke="#0D1B3E" stroke-width="2.2" stroke-linejoin="round"/>
+                                    <path d="M25 63 C31 63, 35 61, 39 58" stroke="#0D1B3E" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3"/>
+                                </svg>
+                            </div>
+                            <div class="space-y-1.5">
+                                <span class="inline-block text-[11px] font-bold uppercase tracking-widest px-3 py-0.5 rounded-full bg-sageLight text-navy">Langkah 04</span>
+                                <h3 class="font-serif text-xl font-bold text-navy">Undangan Siap Disebar</h3>
+                                <p class="text-xs sm:text-sm text-navy/75 leading-relaxed">
+                                    Tautan undangan aktif lengkap dengan generator nama tamu siap dibagikan ke WhatsApp seluruh keluarga dan kerabat.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Organic S-Wave Transition into Pricing -->
+    <div class="w-full overflow-hidden leading-none bg-sageLight/55">
+        <svg class="w-full h-12 sm:h-16 text-cream" viewBox="0 0 1440 90" fill="none" preserveAspectRatio="none">
+            <path d="M0 55 C420 -10, 980 95, 1440 30 V90 H0 Z" fill="currentColor"/>
+        </svg>
+    </div>
+
+    <!-- ==================== 7. PAKET & HARGA (WITH STAMPED WAX SEAL BADGE) ==================== -->
+    <section id="paket" class="py-16 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3 reveal-item">
+                <span class="text-xs font-bold uppercase tracking-[0.22em] text-navy/60">Paket &amp; Investasi</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-navy">Pilihan Paket Transparan</h2>
+                <p class="text-sm sm:text-base text-navy/70">Sesuaikan fasilitas undangan dengan skala acara pernikahanmu tanpa biaya tersembunyi.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch pt-4">
+                
+                <!-- Tier 1: Basic -->
+                <div class="bg-white rounded-[32px] p-8 border border-navy/15 shadow-soft flex flex-col justify-between reveal-item">
+                    <div>
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-cream text-navy text-xs font-bold">Basic</span>
+                        <div class="mt-4 flex items-baseline gap-1">
+                            <span class="font-serif text-4xl font-bold text-navy">Rp 99.000</span>
+                        </div>
+                        <p class="text-xs text-navy/65 mt-2">Ideal untuk acara akad nikah intim atau syukuran sederhana.</p>
+
+                        <hr class="my-6 border-navy/10">
+
+                        <ul class="space-y-3.5 text-sm text-navy/85">
+                            <li class="flex items-center gap-2.5"><span class="text-navy font-bold">✓</span> Masa aktif undangan <strong>3 Bulan</strong></li>
+                            <li class="flex items-center gap-2.5"><span class="text-navy font-bold">✓</span> Custom nama tamu tanpa batas</li>
+                            <li class="flex items-center gap-2.5"><span class="text-navy font-bold">✓</span> Galeri maksimal <strong>8 Foto</strong></li>
+                            <li class="flex items-center gap-2.5"><span class="text-navy font-bold">✓</span> Navigasi Google Maps &amp; Countdown</li>
+                            <li class="flex items-center gap-2.5"><span class="text-navy font-bold">✓</span> Backsound musik pilihan</li>
+                            <li class="flex items-center gap-2.5"><span class="text-navy font-bold">✓</span> Revisi teks &amp; foto <strong>2x</strong></li>
+                        </ul>
+                    </div>
+
+                    <button onclick="selectPackageAndScroll('Basic (Rp 99.000)')" class="mt-8 w-full py-3.5 rounded-full border-2 border-navy text-navy font-bold text-sm btn-emorra hover:bg-navy hover:text-cream cursor-pointer">
+                        Pilih Paket Basic
+                    </button>
+                </div>
+
+                <!-- Tier 2: Silver -->
+                <div class="bg-white rounded-[32px] p-8 border border-navy/15 shadow-soft flex flex-col justify-between reveal-item">
+                    <div>
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-sageLight text-navy text-xs font-bold">Silver</span>
+                        <div class="mt-4 flex items-baseline gap-1">
+                            <span class="font-serif text-4xl font-bold text-navy">Rp 149.000</span>
+                        </div>
+                        <p class="text-xs text-navy/65 mt-2">Dilengkapi RSVP, buku ucapan, serta amplop digital cashless.</p>
+
+                        <hr class="my-6 border-navy/10">
+
+                        <ul class="space-y-3.5 text-sm text-navy/85">
+                            <li class="flex items-center gap-2.5"><span class="text-navy font-bold">✓</span> Masa aktif undangan <strong>6 Bulan</strong></li>
+                            <li class="flex items-center gap-2.5"><span class="text-navy font-bold">✓</span> Semua fitur di Paket Basic</li>
+                            <li class="flex items-center gap-2.5"><span class="text-navy font-bold">✓</span> Galeri hingga <strong>20 Foto + 1 Video</strong></li>
+                            <li class="flex items-center gap-2.5"><span class="text-navy font-bold">✓</span> Fitur <strong>RSVP &amp; Ucapan Real-Time</strong></li>
+                            <li class="flex items-center gap-2.5"><span class="text-navy font-bold">✓</span> <strong>Amplop Digital</strong> (Rekening &amp; QRIS)</li>
+                            <li class="flex items-center gap-2.5"><span class="text-navy font-bold">✓</span> Kisah Cinta (Love Story) &amp; Request Lagu</li>
+                            <li class="flex items-center gap-2.5"><span class="text-navy font-bold">✓</span> Revisi fleksibel hingga hari-H</li>
+                        </ul>
+                    </div>
+
+                    <button onclick="selectPackageAndScroll('Silver (Rp 149.000)')" class="mt-8 w-full py-3.5 rounded-full border-2 border-navy text-navy font-bold text-sm btn-emorra hover:bg-navy hover:text-cream cursor-pointer">
+                        Pilih Paket Silver
+                    </button>
+                </div>
+
+                <!-- Tier 3: Gold (Featured with Tilted Scalloped Circular Wax-Seal SVG Badge) -->
+                <div class="bg-navy text-cream rounded-[32px] p-8 border-2 border-peach shadow-stage flex flex-col justify-between relative lg:-translate-y-3 reveal-item">
+                    
+                    <!-- TILTED SCALLOPED CIRCULAR WAX-SEAL SVG BADGE -->
+                    <div class="absolute -top-7 -right-4 sm:-right-6 w-24 h-24 rotate-12 drop-shadow-xl pointer-events-none select-none z-20" aria-label="Pilihan Favorit">
+                        <svg viewBox="0 0 120 120" class="w-full h-full">
+                            <!-- Scalloped Wax Perimeter -->
+                            <path d="M60,4 C66,4 70,9 76,10 C82,11 88,8 93,12 C98,16 98,23 102,28 C106,33 113,34 115,40 C117,46 113,52 114,58 C115,64 120,69 118,75 C116,81 110,84 107,89 C104,94 105,101 100,105 C95,109 88,107 83,110 C78,113 75,119 69,120 C63,121 58,116 52,116 C46,116 41,121 35,120 C29,119 26,113 21,110 C16,107 9,109 4,105 C-1,101 0,94 -3,89 C-6,84 -12,81 -14,75 C-16,69 -11,64 -10,58 C-9,52 -13,46 -11,40 C-9,34 -2,33 2,28 C6,23 6,16 11,12 C16,8 22,11 28,10 C34,9 38,4 44,4 C50,4 54,4 60,4 Z"
+                                  transform="translate(8, 2) scale(0.88)"
+                                  fill="#E8B8A8" stroke="#0D1B3E" stroke-width="2.2"/>
+                            <!-- Inner Embossed Wax Ring -->
+                            <circle cx="60" cy="62" r="39" fill="none" stroke="#0D1B3E" stroke-width="1.6" stroke-dasharray="3 2"/>
+                            <circle cx="60" cy="62" r="34" fill="#F4DDD5" stroke="#0D1B3E" stroke-width="1.5"/>
+                            <!-- Stamped Typography -->
+                            <text x="60" y="54" text-anchor="middle" fill="#0D1B3E" font-size="8.5" font-weight="800" letter-spacing="1.4" font-family="Plus Jakarta Sans, sans-serif">PILIHAN</text>
+                            <text x="60" y="66" text-anchor="middle" fill="#0D1B3E" font-size="9.5" font-weight="800" letter-spacing="1.2" font-family="Plus Jakarta Sans, sans-serif">FAVORIT</text>
+                            <text x="60" y="78" text-anchor="middle" fill="#0D1B3E" font-size="9" font-weight="700">★ ★ ★</text>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-white/10 text-peach text-xs font-bold">Gold Exclusive</span>
+                        <div class="mt-4 flex items-baseline gap-1">
+                            <span class="font-serif text-4xl font-bold text-cream">Rp 249.000</span>
+                        </div>
+                        <p class="text-xs text-cream/75 mt-2">Pengalaman undangan eksklusif lengkap dengan domain pribadi dan galeri tanpa batas.</p>
+
+                        <hr class="my-6 border-white/15">
+
+                        <ul class="space-y-3.5 text-sm text-cream/90">
+                            <li class="flex items-center gap-2.5"><span class="text-peach font-bold">✓</span> Masa aktif undangan <strong>1 Tahun</strong></li>
+                            <li class="flex items-center gap-2.5"><span class="text-peach font-bold">✓</span> Semua fitur di Paket Silver</li>
+                            <li class="flex items-center gap-2.5"><span class="text-peach font-bold">✓</span> Gratis <strong>Custom Domain (.com / .my.id)</strong></li>
+                            <li class="flex items-center gap-2.5"><span class="text-peach font-bold">✓</span> Galeri foto &amp; video <strong>Unlimited</strong></li>
+                            <li class="flex items-center gap-2.5"><span class="text-peach font-bold">✓</span> Kustomisasi palet warna sesuai tema acara</li>
+                            <li class="flex items-center gap-2.5"><span class="text-peach font-bold">✓</span> Fitur Live Streaming &amp; Prioritas Support</li>
+                        </ul>
+                    </div>
+
+                    <button onclick="selectPackageAndScroll('Gold Exclusive (Rp 249.000)')" class="mt-8 w-full py-3.5 rounded-full bg-peach text-navy font-bold text-sm btn-emorra hover:bg-peachLight shadow cursor-pointer">
+                        Pilih Paket Gold
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Organic S-Wave Transition into FAQ -->
+    <div class="w-full overflow-hidden leading-none bg-cream">
+        <svg class="w-full h-12 sm:h-16 text-white" viewBox="0 0 1440 90" fill="none" preserveAspectRatio="none">
+            <path d="M0 40 C360 95, 900 -10, 1440 45 V90 H0 Z" fill="currentColor"/>
+        </svg>
+    </div>
+
+    <!-- ==================== 8. FAQ (ACCORDION) ==================== -->
+    <section id="faq" class="py-16 lg:py-24 bg-white">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 space-y-3 reveal-item">
+                <span class="text-xs font-bold uppercase tracking-[0.22em] text-navy/60">Tanya Jawab</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-navy">Pertanyaan yang Sering Diajukan</h2>
+            </div>
+
+            <div class="space-y-4 reveal-item">
+                <div class="bg-cream/65 rounded-2xl border border-navy/10 overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-semibold text-navy hover:bg-peachLight/30 transition-colors cursor-pointer">
+                        <span>Berapa lama proses pembuatan undangan digital di Emorra?</span>
+                        <span class="faq-icon text-xl font-normal">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm text-navy/75 leading-relaxed border-t border-navy/10 pt-3">
+                        Setelah seluruh data mempelai dan foto diterima lengkap oleh tim kami, draf undangan digital Anda selesai dalam waktu <strong>1 hingga 2 hari kerja</strong>.
+                    </div>
+                </div>
+
+                <div class="bg-cream/65 rounded-2xl border border-navy/10 overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-semibold text-navy hover:bg-peachLight/30 transition-colors cursor-pointer">
+                        <span>Apakah foto, lagu, atau jadwal acara bisa diubah setelah undangan jadi?</span>
+                        <span class="faq-icon text-xl font-normal">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm text-navy/75 leading-relaxed border-t border-navy/10 pt-3">
+                        Tentu bisa. Kami menyediakan fasilitas revisi untuk perubahan teks, pergantian foto, penyesuaian jam/lokasi acara, hingga penggantian lagu latar sebelum hari-H acara berlangsung.
+                    </div>
+                </div>
+
+                <div class="bg-cream/65 rounded-2xl border border-navy/10 overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-semibold text-navy hover:bg-peachLight/30 transition-colors cursor-pointer">
+                        <span>Apakah ada batasan jumlah tamu yang bisa diundang?</span>
+                        <span class="faq-icon text-xl font-normal">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm text-navy/75 leading-relaxed border-t border-navy/10 pt-3">
+                        Tidak ada batasan sama sekali (<em>unlimited</em>). Anda mendapatkan akses ke generator link nama tamu sehingga dapat membuat tautan personal sebanyak apa pun secara mandiri.
+                    </div>
+                </div>
+
+                <div class="bg-cream/65 rounded-2xl border border-navy/10 overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-semibold text-navy hover:bg-peachLight/30 transition-colors cursor-pointer">
+                        <span>Bagaimana jika kami belum memiliki foto pre-wedding?</span>
+                        <span class="faq-icon text-xl font-normal">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm text-navy/75 leading-relaxed border-t border-navy/10 pt-3">
+                        Tidak masalah. Tim desain kami dapat menyesuaikan tata letak undangan menggunakan ilustrasi karakter pengantin, monogram inisial editorial, atau ornamen botanical tanpa mengurangi keindahan undangan.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Organic S-Wave Transition into Order Configurator -->
+    <div class="w-full overflow-hidden leading-none bg-white">
+        <svg class="w-full h-12 sm:h-16 text-cream" viewBox="0 0 1440 90" fill="none" preserveAspectRatio="none">
+            <path d="M0 30 C440 90, 960 -15, 1440 45 V90 H0 Z" fill="currentColor"/>
+        </svg>
+    </div>
+
+    <!-- ==================== 9. WHATSAPP ORDER CONFIGURATOR & FOOTER ==================== -->
+    <section id="form-pesan" class="py-16 lg:py-24">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal-item">
+            <div class="bg-white rounded-[36px] p-8 sm:p-12 border border-navy/15 shadow-editorial">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    
+                    <!-- Left Form Fields -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-[0.22em] text-navy/60">Konfigurasi Pesanan</span>
+                            <h2 class="font-serif text-3xl font-semibold text-navy mt-1">Konsultasi &amp; Pemesanan Cepat</h2>
+                            <p class="text-xs sm:text-sm text-navy/70 mt-1">Isi detail rencana pernikahanmu di bawah ini untuk menyusun format pesan otomatis ke WhatsApp studio Emorra.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                            <div>
+                                <label for="formCoupleNames" class="block text-xs font-bold text-navy mb-1.5">Nama Pasangan</label>
+                                <input id="formCoupleNames" oninput="updateWaPreview()" type="text" placeholder="Contoh: Arga & Nadira" class="w-full px-4 py-3 rounded-xl bg-cream/70 border border-navy/15 text-navy focus:outline-none focus:border-navy">
+                            </div>
+                            <div>
+                                <label for="formEventDate" class="block text-xs font-bold text-navy mb-1.5">Tanggal Acara</label>
+                                <input id="formEventDate" oninput="updateWaPreview()" type="text" placeholder="Contoh: 14 November 2026" class="w-full px-4 py-3 rounded-xl bg-cream/70 border border-navy/15 text-navy focus:outline-none focus:border-navy">
+                            </div>
+                            <div>
+                                <label for="formThemeSelect" class="block text-xs font-bold text-navy mb-1.5">Pilihan Tema Lookbook</label>
+                                <select id="formThemeSelect" onchange="updateWaPreview()" class="w-full px-4 py-3 rounded-xl bg-cream/70 border border-navy/15 text-navy focus:outline-none focus:border-navy">
+                                    <option value="Serene Blush">Serene Blush</option>
+                                    <option value="Sage Botanical">Sage Botanical</option>
+                                    <option value="Midnight Navy">Midnight Navy</option>
+                                    <option value="Nusantara Heritage">Nusantara Heritage</option>
+                                    <option value="Konsultasi Tema Dulu">Belum Menentukan / Konsultasi</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="formPackageSelect" class="block text-xs font-bold text-navy mb-1.5">Pilihan Paket</label>
+                                <select id="formPackageSelect" onchange="updateWaPreview()" class="w-full px-4 py-3 rounded-xl bg-cream/70 border border-navy/15 text-navy focus:outline-none focus:border-navy">
+                                    <option value="Gold Exclusive (Rp 249.000)">Gold Exclusive (Rp 249.000) — Favorit</option>
+                                    <option value="Silver (Rp 149.000)">Silver (Rp 149.000)</option>
+                                    <option value="Basic (Rp 99.000)">Basic (Rp 99.000)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Live Preview & WhatsApp CTA -->
+                    <div class="lg:col-span-5 bg-cream rounded-3xl p-6 border border-navy/15 flex flex-col justify-between space-y-5">
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold uppercase tracking-wider text-navy/75">Pratinjau Pesan WhatsApp</span>
+                                <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-sageLight text-navy font-bold">Siap Kirim</span>
+                            </div>
+                            <pre id="waMessagePreview" class="whitespace-pre-wrap font-sans text-xs text-navy/85 bg-white p-4 rounded-2xl border border-navy/10 leading-relaxed"></pre>
+                        </div>
+
+                        <button onclick="submitOrderToWhatsApp()" class="w-full bg-navy text-cream font-bold py-3.5 px-6 rounded-full btn-emorra hover:bg-navyLight flex items-center justify-center gap-2 shadow-float cursor-pointer">
+                            <span>Kirim ke WhatsApp Studio</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-navy text-cream pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+                
+                <!-- Official Emorra Emblem & Brand Story -->
+                <div class="md:col-span-5 space-y-4">
+                    <div class="inline-flex items-center gap-3.5 bg-cream px-5 py-3.5 rounded-2xl">
+                        <svg class="w-11 h-11" viewBox="0 0 100 100" fill="none">
+                            <defs><clipPath id="footerEmblemClip"><circle cx="50" cy="50" r="46"/></clipPath></defs>
+                            <g clip-path="url(#footerEmblemClip)">
+                                <rect width="100" height="100" fill="#F7F4EF"/>
+                                <path d="M0 0 H100 V46 C72 64, 34 26, 0 46 Z" fill="#E8B8A8"/>
+                                <path d="M0 54 C34 34, 72 72, 100 54 V100 H0 Z" fill="#CDE1CC"/>
+                                <path d="M0 46 C34 26, 72 64, 100 46" stroke="#0D1B3E" stroke-width="2.6" stroke-linecap="round"/>
+                                <path d="M0 54 C34 34, 72 72, 100 54" stroke="#0D1B3E" stroke-width="2.6" stroke-linecap="round"/>
+                            </g>
+                            <circle cx="50" cy="50" r="46" stroke="#0D1B3E" stroke-width="2.6"/>
+                        </svg>
+                        <div class="flex flex-col leading-none">
+                            <span class="font-sans font-bold text-2xl tracking-tight text-navy">Emorra</span>
+                            <span class="font-sans font-normal text-[11px] tracking-[0.16em] text-navy/75 mt-0.5">creative digital</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-cream/75 leading-relaxed max-w-sm">
+                        Studio kreatif digital yang merancang undangan pernikahan berbasis web dengan estetika editorial, sentuhan pastel organik, dan pengalaman tamu yang berkesan.
+                    </p>
+                </div>
+
+                <!-- Navigation -->
+                <div class="md:col-span-3 space-y-3">
+                    <h4 class="font-serif text-base font-semibold text-peach">Eksplorasi</h4>
+                    <ul class="space-y-2 text-sm text-cream/75">
+                        <li><a href="#tentang" class="hover:text-cream transition-colors">Tentang Emorra</a></li>
+                        <li><a href="#fitur" class="hover:text-cream transition-colors">Fitur Bento</a></li>
+                        <li><a href="#katalog" class="hover:text-cream transition-colors">Lookbook Tema</a></li>
+                        <li><a href="#cara-pesan" class="hover:text-cream transition-colors">Alur Pemesanan</a></li>
+                        <li><a href="#paket" class="hover:text-cream transition-colors">Paket &amp; Harga</a></li>
+                        <li><a href="#faq" class="hover:text-cream transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Studio Contact -->
+                <div class="md:col-span-4 space-y-3">
+                    <h4 class="font-serif text-base font-semibold text-peach">Studio &amp; Kontak</h4>
+                    <ul class="space-y-2 text-sm text-cream/75">
+                        <li>WhatsApp Admin: +62 812-3456-7890</li>
+                        <li>Instagram: @emorra.digital</li>
+                        <li>Email: halo@emorra.id</li>
+                        <li>Jam Layanan: Senin – Sabtu (09.00 – 20.00 WIB)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream/60">
+                <p>&copy; 2026 Emorra creative digital. Seluruh hak cipta dilindungi.</p>
+                <p>Bespoke Digital Wedding Invitation Studio</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FULL LOOKBOOK LIVE PREVIEW MODAL ==================== -->
+    <div id="lookbookModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy/75 backdrop-blur-sm p-4">
+        <div class="bg-cream rounded-[32px] max-w-md w-full overflow-hidden shadow-2xl border border-navy/15">
+            <div class="px-6 py-4 bg-white border-b border-navy/10 flex items-center justify-between">
+                <div>
+                    <span id="modalBadge" class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-peachLight text-navy">Kategori</span>
+                    <h3 id="modalTitle" class="font-serif text-lg font-bold text-navy mt-0.5">Nama Tema</h3>
+                </div>
+                <button onclick="closeLookbookModal()" class="w-8 h-8 rounded-full bg-cream hover:bg-peachLight flex items-center justify-center text-navy font-bold cursor-pointer">✕</button>
+            </div>
+            
+            <div id="modalCanvas" class="p-8 text-center space-y-5 transition-colors duration-300">
+                <p class="text-[11px] uppercase tracking-[0.25em] opacity-75">The Wedding Celebration</p>
+                <h4 id="modalCouple" class="font-serif text-3xl sm:text-4xl font-bold">Nama Pasangan</h4>
+                <p id="modalDate" class="text-xs font-semibold opacity-85">Tanggal Acara</p>
+                <p id="modalVenue" class="text-[11px] opacity-75">Lokasi Acara</p>
+                
+                <div class="max-w-xs mx-auto p-4 rounded-2xl bg-white/15 backdrop-blur-sm border border-current/20 text-xs space-y-1">
+                    <p class="opacity-75">Kepada Yth.</p>
+                    <p class="font-bold text-sm">Bapak Budi Santoso</p>
+                </div>
+
+                <div class="pt-2">
+                    <button onclick="const t = document.getElementById('modalTitle').innerText; closeLookbookModal(); selectThemeAndScroll(t);" class="bg-peach text-navy font-bold text-xs px-7 py-3 rounded-full shadow-md hover:opacity-95 cursor-pointer">
+                        Gunakan Tema Ini →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT INTERACTIONS ==================== -->
+    <script>
+        // 1. Mobile Navigation Drawer
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        function closeMobileMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        // 2. Hero 3-Layer Stage Live Mood Switcher
+        function setHeroMood(mood) {
+            const cover = document.getElementById('heroPhoneCover');
+            const opened = document.getElementById('heroPhoneOpened');
+            const leftCard = document.getElementById('stageLeftCard');
+            const rightCard = document.getElementById('stageRightCard');
+            const openBtn = document.getElementById('heroOpenBtn');
+            const moodButtons = document.querySelectorAll('.mood-btn');
+
+            // Reset button active states
+            moodButtons.forEach(btn => {
+                btn.classList.remove('bg-navy', 'text-cream', 'font-bold');
+                btn.classList.add('text-navy', 'font-semibold');
+            });
+            const activeBtn = document.getElementById(`moodBtn-${mood}`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-navy', 'text-cream', 'font-bold');
+                activeBtn.classList.remove('text-navy', 'font-semibold');
+            }
+
+            if (mood === 'sage') {
+                cover.className = 'absolute inset-0 flex flex-col justify-between p-5 pt-9 text-center transition-all duration-500 ease-out z-20 bg-gradient-to-b from-sageLight via-cream to-peachLight/75 text-navy';
+                opened.className = 'w-full h-full overflow-y-auto no-scrollbar p-4 pt-9 pb-6 space-y-3.5 bg-cream text-navy text-left';
+                leftCard.className = 'rounded-3xl p-5 sm:p-6 border shadow-float transition-all duration-500 lg:-rotate-3 hover:rotate-0 bg-white/95 border-navy/15 text-navy';
+                rightCard.className = 'rounded-3xl p-5 sm:p-6 border shadow-float transition-all duration-500 lg:rotate-3 hover:rotate-0 bg-white/95 border-navy/15 text-navy';
+                openBtn.className = 'w-full bg-navy text-cream text-xs font-bold py-2.5 px-4 rounded-full hover:opacity-90 active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow';
+            } else if (mood === 'terracotta') {
+                cover.className = 'absolute inset-0 flex flex-col justify-between p-5 pt-9 text-center transition-all duration-500 ease-out z-20 bg-gradient-to-b from-[#E8B8A8] via-[#F7EAE4] to-[#E5C1B3] text-navy';
+                opened.className = 'w-full h-full overflow-y-auto no-scrollbar p-4 pt-9 pb-6 space-y-3.5 bg-[#F7EAE4] text-navy text-left';
+                leftCard.className = 'rounded-3xl p-5 sm:p-6 border shadow-float transition-all duration-500 lg:-rotate-3 hover:rotate-0 bg-[#FFF8F5] border-peach text-navy';
+                rightCard.className = 'rounded-3xl p-5 sm:p-6 border shadow-float transition-all duration-500 lg:rotate-3 hover:rotate-0 bg-[#FFF8F5] border-peach text-navy';
+                openBtn.className = 'w-full bg-[#8C4A38] text-cream text-xs font-bold py-2.5 px-4 rounded-full hover:opacity-90 active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow';
+            } else if (mood === 'midnight') {
+                cover.className = 'absolute inset-0 flex flex-col justify-between p-5 pt-9 text-center transition-all duration-500 ease-out z-20 bg-gradient-to-b from-[#0D1B3E] via-[#152856] to-[#0D1B3E] text-cream';
+                opened.className = 'w-full h-full overflow-y-auto no-scrollbar p-4 pt-9 pb-6 space-y-3.5 bg-[#11224D] text-cream text-left';
+                leftCard.className = 'rounded-3xl p-5 sm:p-6 border shadow-float transition-all duration-500 lg:-rotate-3 hover:rotate-0 bg-navy border-peach/40 text-cream';
+                rightCard.className = 'rounded-3xl p-5 sm:p-6 border shadow-float transition-all duration-500 lg:rotate-3 hover:rotate-0 bg-navy border-peach/40 text-cream';
+                openBtn.className = 'w-full bg-peach text-navy text-xs font-bold py-2.5 px-4 rounded-full hover:opacity-90 active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow';
+            }
+        }
+
+        function openHeroInvitation() {
+            const cover = document.getElementById('heroPhoneCover');
+            cover.style.transform = 'translateY(-100%)';
+            cover.style.opacity = '0';
+            cover.style.pointerEvents = 'none';
+        }
+
+        function closeHeroInvitation() {
+            const cover = document.getElementById('heroPhoneCover');
+            cover.style.transform = 'translateY(0)';
+            cover.style.opacity = '1';
+            cover.style.pointerEvents = 'auto';
+        }
+
+        function postStageWish() {
+            const nameEl = document.getElementById('stageWishName');
+            const statusEl = document.getElementById('stageWishStatus');
+            const textEl = document.getElementById('stageWishText');
+            const feed = document.getElementById('stageWishesFeed');
+
+            const name = nameEl.value.trim() || 'Tamu Spesial';
+            const status = statusEl.value;
+            const text = textEl.value.trim() || 'Selamat menempuh hidup baru Arga & Nadira!';
+
+            const card = document.createElement('div');
+            card.className = 'p-2.5 rounded-xl bg-cream/85 text-navy text-[11px]';
+            card.innerHTML = `
+                <div class="flex items-center justify-between font-bold">
+                    <span>${name}</span>
+                    <span class="text-[9px] px-2 py-0.5 rounded-full bg-peachLight text-navy">${status}</span>
+                </div>
+                <p class="opacity-80 mt-0.5">${text}</p>
+            `;
+            feed.prepend(card);
+            nameEl.value = '';
+            textEl.value = '';
+        }
+
+        function copyStageAccount() {
+            const btn = document.getElementById('stageCopyBtn');
+            const temp = document.createElement('input');
+            temp.value = '8840192845';
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '<span>✓ Nomor Rekening Tersalin!</span>';
+            setTimeout(() => { btn.innerHTML = originalHTML; }, 2000);
+        }
+
+        // 3. Bento Interactive Guest Link Generator
+        function updateGuestLinkSimulator() {
+            const input = document.getElementById('bentoGuestInput').value.trim();
+            const display = document.getElementById('bentoGuestDisplay');
+            const urlBox = document.getElementById('bentoGeneratedUrl');
+
+            const guestName = input || 'Tamu Undangan';
+            display.innerText = guestName;
+            const encoded = encodeURIComponent(guestName).replace(/%20/g, '+');
+            urlBox.innerText = `emorra.id/arga-nadira?to=${encoded}`;
+        }
+
+        function copyBentoGuestUrl() {
+            const urlText = document.getElementById('bentoGeneratedUrl').innerText;
+            const btn = document.getElementById('bentoCopyUrlBtn');
+            const temp = document.createElement('input');
+            temp.value = `https://${urlText}`;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+
+            btn.innerText = 'Tersalin!';
+            setTimeout(() => { btn.innerText = 'Salin Link'; }, 2000);
+        }
+
+        // 4. Lookbook Catalog Filter & 3D Parallax Hover
+        function filterCatalog(category) {
+            const cards = document.querySelectorAll('.catalog-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            buttons.forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.classList.remove('bg-cream', 'text-navy', 'border', 'border-navy/15');
+                    btn.classList.add('bg-navy', 'text-cream');
+                } else {
+                    btn.classList.remove('bg-navy', 'text-cream');
+                    btn.classList.add('bg-cream', 'text-navy', 'border', 'border-navy/15');
+                }
+            });
+
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        function handleLookbookParallax(e, card) {
+            const rect = card.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            card.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)`;
+            const floater = card.querySelector('.lookbook-layer-float');
+            if (floater) {
+                floater.style.transform = `translate3d(${x * 12}px, ${y * 12}px, 24px)`;
+            }
+        }
+
+        function resetLookbookParallax(card) {
+            card.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg) translateY(0)';
+            const floater = card.querySelector('.lookbook-layer-float');
+            if (floater) {
+                floater.style.transform = 'translate3d(0, 0, 0)';
+            }
+        }
+
+        function openLookbookModal(title, category, couple, date, venue, bgColor, textColor) {
+            const modal = document.getElementById('lookbookModal');
+            const canvas = document.getElementById('modalCanvas');
+
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalBadge').innerText = category;
+            document.getElementById('modalCouple').innerText = couple;
+            document.getElementById('modalDate').innerText = date;
+            document.getElementById('modalVenue').innerText = venue;
+
+            canvas.style.backgroundColor = bgColor;
+            canvas.style.color = textColor;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLookbookModal() {
+            const modal = document.getElementById('lookbookModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 5. Scroll-Driven Zigzag SVG Path & Staggered Reveal
+        function initScrollAnimations() {
+            const revealElements = document.querySelectorAll('.reveal-item');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            revealElements.forEach(el => observer.observe(el));
+
+            // Scroll-driven SVG strokeDashoffset for Zigzag Path
+            const zigzagPath = document.getElementById('zigzagScrollPath');
+            const zigzagContainer = document.getElementById('zigzagSectionContainer');
+
+            if (zigzagPath && zigzagContainer) {
+                const pathLength = zigzagPath.getTotalLength();
+                zigzagPath.style.strokeDasharray = pathLength;
+                zigzagPath.style.strokeDashoffset = pathLength;
+
+                const updatePathOnScroll = () => {
+                    const rect = zigzagContainer.getBoundingClientRect();
+                    const windowHeight = window.innerHeight;
+                    const start = windowHeight * 0.8;
+                    const end = -rect.height * 0.25;
+                    const progress = Math.min(1, Math.max(0, (start - rect.top) / (start - end)));
+                    zigzagPath.style.strokeDashoffset = pathLength * (1 - progress);
+                };
+
+                window.addEventListener('scroll', updatePathOnScroll, { passive: true });
+                updatePathOnScroll();
+            }
+        }
+
+        // 6. Select Theme / Package & WhatsApp Message Builder
+        function selectThemeAndScroll(themeName) {
+            const select = document.getElementById('formThemeSelect');
+            for (let i = 0; i < select.options.length; i++) {
+                if (select.options[i].value === themeName) {
+                    select.selectedIndex = i;
+                    break;
+                }
+            }
+            updateWaPreview();
+            document.getElementById('form-pesan').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function selectPackageAndScroll(packageName) {
+            document.getElementById('formPackageSelect').value = packageName;
+            updateWaPreview();
+            document.getElementById('form-pesan').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function buildWhatsAppMessage() {
+            const names = document.getElementById('formCoupleNames').value.trim() || '(Belum diisi)';
+            const date = document.getElementById('formEventDate').value.trim() || '(Belum ditentukan)';
+            const theme = document.getElementById('formThemeSelect').value;
+            const pkg = document.getElementById('formPackageSelect').value;
+
+            return `Halo Emorra creative digital! Saya tertarik memesan undangan pernikahan:\n\n• Nama Pasangan: ${names}\n• Tanggal Acara: ${date}\n• Pilihan Tema: ${theme}\n• Pilihan Paket: ${pkg}\n\nBoleh dibantu informasi langkah selanjutnya?`;
+        }
+
+        function updateWaPreview() {
+            document.getElementById('waMessagePreview').innerText = buildWhatsAppMessage();
+        }
+
+        function submitOrderToWhatsApp() {
+            const message = buildWhatsAppMessage();
+            const waUrl = `https://wa.me/6281234567890?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        // 7. FAQ Accordion
+        function toggleFaq(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('.faq-icon');
+            const isHidden = content.classList.contains('hidden');
+
+            document.querySelectorAll('.faq-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.faq-icon').forEach(ic => ic.innerText = '+');
+
+            if (isHidden) {
+                content.classList.remove('hidden');
+                icon.innerText = '−';
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            updateWaPreview();
+            initScrollAnimations();
+        });
+    </script>
+</body>
+</html>
